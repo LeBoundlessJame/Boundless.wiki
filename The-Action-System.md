@@ -36,18 +36,18 @@ public static void rangedSlash(PlayerEntity player) {
         // After 5 seconds, shoot an invisible ray from the player's crosshair and see if it hits an entity
         tasks.put(5, (user, heroActionEntity) -> {
             // Works like hitscan in videogames, we specify a user and a range
-            EntityHitResult raycastResult = RaycastUtils.raycast(player, 64);
+            EntityHitResult raycastResult = RaycastUtils.raycast(user, 64);
 
             // 'if the ray finds an enemy and the enemy is a living entity (most mobs), then do something'
             if (raycastResult != null && raycastResult.getEntity() instanceof LivingEntity target) {
                  // Give the user slowness for impact
-                 player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 10, 0, false, false, false)); 
+                 user.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 10, 0, false, false, false)); 
                  // Bypass the enemy's invulnerability frames
                  target.timeUntilRegen = 0;
                  target.damage(target.getDamageSources().generic(), 10);
 
                  // Knock enemy back
-                 target.setVelocity(player.getRotationVector().x * 2f, 0, player.getRotationVector().z * 2f);
+                 target.setVelocity(user.getRotationVector().x * 2f, 0, user.getRotationVector().z * 2f);
                  target.velocityModified = true;
 
                  SoundUtils.playSound(target, SoundEvents.SLASH_IMPACT);
@@ -55,5 +55,7 @@ public static void rangedSlash(PlayerEntity player) {
                  EffekUtils.playEffect(BoundlessAPI.identifier("slash_impact"), target, target.getPos(), 0.4f;
            }
       });
+
+      Action action = Action.
     }
 ```
