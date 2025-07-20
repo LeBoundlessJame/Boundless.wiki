@@ -22,7 +22,7 @@ ActionUtils.performAction(player, swordAttack);
 }
 ```
 
-* And there you go! Creating good abilities can oftentimes mean chaining together different tasks into one coherent action in order to achieve fantastic results! Let's take a look at a more complex example:
+* And there you go! Creating good abilities can oftentimes mean chaining together different tasks into one coherent action in order to achieve fantastic (say that again) results! Let's take a look at a more complex example:
 ```java
 public static void rangedSlash(PlayerEntity player) {
         if (player.getWorld().isClient) return;
