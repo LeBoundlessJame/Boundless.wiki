@@ -22,4 +22,32 @@ ActionUtils.performAction(player, swordAttack);
 }
 ```
 
-* And there you go! Creating good abilities can oftentimes mean chaining together different tasks into one coherent action in order to achieve fantastic results!
+* And there you go! Creating good abilities can oftentimes mean chaining together different tasks into one coherent action in order to achieve fantastic results! Let's take a look at a more complex example:
+```java
+public static void rangedSlash(PlayerEntity player) {
+        if (player.getWorld().isClient) return;
+
+        AnimationUtils.playAnimation(player, BoundlessAPI.identifier("ranged_slash"), 1.5f);
+        SoundUtils.playSound(player, SoundEvents.SWEEP);
+
+        // Works like hitscan in videogames, we specify a user and a range
+        EntityHitResult raycastResult = RaycastUtils.raycast(player, 64);
+
+        // 'if the ray finds an enemy and the enemy is a living entity (most mobs), then do something'
+        if (raycastResult != null && raycastResult.getEntity() instanceof LivingEntity target) {
+            // Give the user slowness for impact
+            player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 10, 0, false, false, false)); 
+            // Bypass the enemy's invulnerability frames
+            target.timeUntilRegen = 0;
+            target.damage(target.getDamageSources().generic(), 10);
+
+            // Knock enemy back
+            target.setVelocity(player.getRotationVector().x * 2f, 0, player.getRotationVector().z * 2f);
+            target.velocityModified = true;
+
+            SoundUtils.playSound(target, SoundEvents.SLASH_IMPACT);
+
+            EffekUtils.playEffect(BoundlessAPI.identifier("slash_impact"), target, target.getPos(), 0.4f;
+        }
+    }
+```
