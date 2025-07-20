@@ -11,6 +11,7 @@ public static void swordSwing(PlayerEntity player) {
 // BiConsumer = Function with 2 inputs (the player and the hero action entity)
 LinkedHashMap<Integer, BiConsumer<PlayerEntity, HeroActionEntity> tasks = new LinkedHashMap<>();
 
+// Substitute BoundlessAPI.identifier() with your mod ID as follows: Identifier.of("your_mod_id_here", "animation_name");
 AnimationUtils.playAnimation(BoundlessAPI.identifier("sword_swing"), 1.0f); // Sword swing animation
 tasks.put(5, (user, heroActionEntity) -> { SoundUtils.playSound(user, SoundEvents.SWEEP) } ); // Sound w/ 5 tick delay
 
