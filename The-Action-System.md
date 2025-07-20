@@ -56,6 +56,7 @@ public static void rangedSlash(PlayerEntity player) {
            }
       });
 
-      Action action = Action.
-    }
+      Action action = Action.builder().scheduledTasks(tasks).build();
+      ActionUtils.performAction(player, action);
+    } 
 ```
