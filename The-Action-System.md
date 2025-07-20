@@ -27,8 +27,11 @@ ActionUtils.performAction(player, swordAttack);
 public static void rangedSlash(PlayerEntity player) {
         if (player.getWorld().isClient) return;
 
+        // Play animation and sound immediately
         AnimationUtils.playAnimation(player, BoundlessAPI.identifier("ranged_slash"), 1.5f);
         SoundUtils.playSound(player, SoundEvents.SWEEP);
+
+        LinkedHashMap<Integer, BiConsumer<PlayerEntity, HeroActionEntity>> tasks = new LinkedHashMap()<>;
 
         // Works like hitscan in videogames, we specify a user and a range
         EntityHitResult raycastResult = RaycastUtils.raycast(player, 64);
