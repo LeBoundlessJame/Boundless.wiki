@@ -31,26 +31,29 @@ public static void rangedSlash(PlayerEntity player) {
         AnimationUtils.playAnimation(player, BoundlessAPI.identifier("ranged_slash"), 1.5f);
         SoundUtils.playSound(player, SoundEvents.SWEEP);
 
-        LinkedHashMap<Integer, BiConsumer<PlayerEntity, HeroActionEntity>> tasks = new LinkedHashMap()<>;
+        LinkedHashMap<Integer, BiConsumer<PlayerEntity, HeroActionEntity>> tasks = new LinkedHashMap<>();
 
-        // Works like hitscan in videogames, we specify a user and a range
-        EntityHitResult raycastResult = RaycastUtils.raycast(player, 64);
+        // After 5 seconds, shoot an invisible ray from the player's crosshair and see if it hits an entity
+        tasks.put(5, (user, heroActionEntity) -> {
+            // Works like hitscan in videogames, we specify a user and a range
+            EntityHitResult raycastResult = RaycastUtils.raycast(player, 64);
 
-        // 'if the ray finds an enemy and the enemy is a living entity (most mobs), then do something'
-        if (raycastResult != null && raycastResult.getEntity() instanceof LivingEntity target) {
-            // Give the user slowness for impact
-            player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 10, 0, false, false, false)); 
-            // Bypass the enemy's invulnerability frames
-            target.timeUntilRegen = 0;
-            target.damage(target.getDamageSources().generic(), 10);
+            // 'if the ray finds an enemy and the enemy is a living entity (most mobs), then do something'
+            if (raycastResult != null && raycastResult.getEntity() instanceof LivingEntity target) {
+                 // Give the user slowness for impact
+                 player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 10, 0, false, false, false)); 
+                 // Bypass the enemy's invulnerability frames
+                 target.timeUntilRegen = 0;
+                 target.damage(target.getDamageSources().generic(), 10);
 
-            // Knock enemy back
-            target.setVelocity(player.getRotationVector().x * 2f, 0, player.getRotationVector().z * 2f);
-            target.velocityModified = true;
+                 // Knock enemy back
+                 target.setVelocity(player.getRotationVector().x * 2f, 0, player.getRotationVector().z * 2f);
+                 target.velocityModified = true;
 
-            SoundUtils.playSound(target, SoundEvents.SLASH_IMPACT);
+                 SoundUtils.playSound(target, SoundEvents.SLASH_IMPACT);
 
-            EffekUtils.playEffect(BoundlessAPI.identifier("slash_impact"), target, target.getPos(), 0.4f;
-        }
+                 EffekUtils.playEffect(BoundlessAPI.identifier("slash_impact"), target, target.getPos(), 0.4f;
+           }
+      });
     }
 ```
