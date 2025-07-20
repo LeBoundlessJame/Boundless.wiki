@@ -10,8 +10,11 @@ public static void swordSwing(PlayerEntity player) {
 // It takes an integer as the first parameter (representing the tick that the task occurs on)
 // BiConsumer = Function with 2 inputs (the player and the hero action entity)
 LinkedHashMap<Integer, BiConsumer<PlayerEntity, HeroActionEntity> tasks = new LinkedHashMap<>();
-// Here we add a new task with a 5 tick delay which plays a sound.
-tasks.put(5, (user, heroActionEntity) -> { SoundUtils.playSound(user, SoundEvents.SWEEP) } );
+
+AnimationUtils.playAnimation(BoundlessAPI.identifier("sword_swing"), 1.0f); // Sword swing animation
+tasks.put(5, (user, heroActionEntity) -> { SoundUtils.playSound(user, SoundEvents.SWEEP) } ); // Sound w/ 5 tick delay
+
+
 
 
 }
