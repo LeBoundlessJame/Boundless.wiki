@@ -14,8 +14,10 @@ LinkedHashMap<Integer, BiConsumer<PlayerEntity, HeroActionEntity> tasks = new Li
 AnimationUtils.playAnimation(BoundlessAPI.identifier("sword_swing"), 1.0f); // Sword swing animation
 tasks.put(5, (user, heroActionEntity) -> { SoundUtils.playSound(user, SoundEvents.SWEEP) } ); // Sound w/ 5 tick delay
 
+// Add the tasks to a new Action object via builder ( don't forget .build(); at the end!)
+Action swordAttack = Action.builder().scheduledTasks(tasks).build();
 
-
-
+// Actually perform the action
+ActionUtils.performAction(player, swordAttack);
 }
 ```
