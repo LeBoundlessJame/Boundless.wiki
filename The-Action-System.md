@@ -1,4 +1,3 @@
-# The Action System
 Actions are the foundations upon whereby our ancestors did shi or sum fr.
 
 * An action is anything that can be broken down into little timed tasks. 
