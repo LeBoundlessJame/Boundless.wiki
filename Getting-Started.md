@@ -13,6 +13,9 @@ For these, it will require both the dependencies block and the repositories bloc
 repositories {
 	mavenCentral()
 
+        // NOTE: This line especially is important, otherwise it won't be able to find the API!
+        maven { url "https://cursemaven.com" }
+
 	maven { url = "https://api.modrinth.com/maven"}
 	maven { url 'https://maven.azuredoom.com/mods' }
 
