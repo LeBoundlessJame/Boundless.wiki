@@ -31,7 +31,7 @@ dependencies {
 	modImplementation "maven.modrinth:aaa-particles:1.21-1.4.9-fabric"
 	modImplementation "maven.modrinth:architectury-api:13.0.8+fabric"
 	modImplementation "me.fzzyhmstrs:fzzy_config:${project.fzzy_config_version}"
-}
+}```
 
 For the project.version variables, these are declared in your gradle.properties. Here's an example of my gradle.properties setup for the boundless heroes addon:
 ```gradle.properties
