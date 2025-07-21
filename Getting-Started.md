@@ -3,8 +3,8 @@ To use this API, simply add the curse-maven snippet found in the dropdown menu o
 ```build.gradle
 dependencies {
     modImplementation "com.boundless:boundless:1.0.0"
-}
-```
+}```
+
 You'll also want the mod's dependencies in your development environment / build.gradle:
 For these, it will require both the dependencies block and the repositories block:
 ```build.gradle
