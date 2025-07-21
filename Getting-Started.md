@@ -31,6 +31,8 @@ repositories {
 }
 
 dependencies {
+        modImplementation "curse.maven:boundless-api-1310831:6792951" // example, same as up above
+
 	modImplementation("dev.kosmx.player-anim:player-animation-lib-fabric:${project.player_anim}")
 	modImplementation "mod.azure.azurelib:azurelib-fabric-${project.minecraft_version}:${project.azurelib_version}"
 	modImplementation "maven.modrinth:aaa-particles:1.21-1.4.9-fabric"
