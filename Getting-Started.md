@@ -12,13 +12,12 @@ repositories {
 	mavenCentral()
 
 	maven { url = "https://api.modrinth.com/maven"}
+	maven { url 'https://maven.azuredoom.com/mods' }
 
 	maven {
 	    name "KosmX's maven"
             url 'https://maven.kosmx.dev/'
 	}
-
-	maven { url 'https://maven.azuredoom.com/mods' }
 
 	maven {
 	    name = "FzzyMaven"
