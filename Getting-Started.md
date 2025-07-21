@@ -1,8 +1,9 @@
 To use this API, simply add the curse-maven snippet found in the dropdown menu of the files to your build.gradle like so:
-(Below is just an example as the curseforge project is not yet up)
+<img width="1181" height="715" alt="image" src="https://github.com/user-attachments/assets/109e9cc5-ba39-4d42-b147-1ac57073bb37" />
+
 ```build.gradle
 dependencies {
-    modImplementation "com.boundless:boundless:1.0.0"
+    modImplementation "curse.maven:boundless-api-1310831:6792951" // example
 }
 ```
 
