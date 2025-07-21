@@ -29,7 +29,7 @@ public class HeroRegistry {
 }
 ```
 
-Finally, reference the initialize method in your mod initializer / main mod class. This makes our registry known to the game so that the heroes can actually be registered!
+Finally, reference the initialize method in your mod initializer / main mod class. This makes our registry known to the game so that the heroes can actually be registered! **This step ONLY needs to be done once.** Once you have initialized it, it is known to the game!
 
 ```java
 public class BoundlessHeroes implements ModInitializer {
