@@ -5,6 +5,13 @@ To use this API, simply add the curse-maven snippet found in the dropdown menu o
 dependencies {
     modImplementation "curse.maven:boundless-api-1310831:6792951" // example
 }
+
+repositories {
+	mavenCentral()
+
+        // NOTE: This line especially is important, otherwise it won't be able to find the API!
+        maven { url "https://cursemaven.com" }
+}
 ```
 
 You'll also want the mod's dependencies in your development environment / build.gradle:
