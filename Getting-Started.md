@@ -1,5 +1,5 @@
 To use this API, simply add the curse-maven snippet found in the dropdown menu of the files to your build.gradle like so:
-<img width="1181" height="715" alt="image" src="https://github.com/user-attachments/assets/109e9cc5-ba39-4d42-b147-1ac57073bb37" />
+<img width="1180" height="540" alt="image" src="https://github.com/user-attachments/assets/109e9cc5-ba39-4d42-b147-1ac57073bb37" />
 
 ```build.gradle
 dependencies {
