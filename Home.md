@@ -3,4 +3,5 @@ This API aims to streamline the process of creating new characters and abilities
 
 # Table of Contents
 [Adding Your First Hero](https://github.com/LeBoundlessJame/Boundless/wiki/Adding-Your-First-Hero)
+
 [The Action System](https://github.com/LeBoundlessJame/Boundless/wiki/The-Action-System)
