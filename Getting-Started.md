@@ -11,26 +11,21 @@ For these, it will require both the dependencies block and the repositories bloc
 repositories {
 	mavenCentral()
 
+	maven { url = "https://api.modrinth.com/maven"}
+
 	maven {
-		url = "https://api.modrinth.com/maven"
+	    name "KosmX's maven"
+            url 'https://maven.kosmx.dev/'
 	}
 
+	maven { url 'https://maven.azuredoom.com/mods' }
+
 	maven {
-		name "KosmX's maven"
-		url 'https://maven.kosmx.dev/'
+	    name = "FzzyMaven"
+	    url = uri("https://maven.fzzyhmstrs.me/")
 	}
+}
 
-	maven {
-                url 'https://maven.azuredoom.com/mods'
-        }
-
-	maven {
-		name = "FzzyMaven"
-		url = uri("https://maven.fzzyhmstrs.me/")
-	}
-}```
-
-```build.gradle
 dependencies {
 	modImplementation("dev.kosmx.player-anim:player-animation-lib-fabric:${project.player_anim}")
 	modImplementation "mod.azure.azurelib:azurelib-fabric-${project.minecraft_version}:${project.azurelib_version}"
